@@ -1,0 +1,68 @@
+{
+ "file": "VANTAGE_Demo.mp4",
+ "duration_s": 161.57,
+ "voice_s": 158.52,
+ "bytes": 5027190,
+ "scenes": [
+  {
+   "frame": "f00_title.png",
+   "s": 6.25,
+   "caption": null
+  },
+  {
+   "frame": "f01_problem.png",
+   "s": 13.55,
+   "caption": "Coaches scrub VOD to find where the wires go \u2014 VANTAGE answers from official GRID data"
+  },
+  {
+   "frame": "f10_live_default.png",
+   "s": 9.38,
+   "caption": "Live demo \u00b7 single.html \u2014 filters re-compute every number instantly"
+  },
+  {
+   "frame": "f02_utility.png",
+   "s": 25.01,
+   "caption": "G2 Esports \u00b7 Haven Defense \u00b7 Vyse Razorvine \u2014 54% of casts at C Window (141 casts \u00b7 85 rounds)"
+  },
+  {
+   "frame": "f11_live_search.png",
+   "s": 7.29,
+   "caption": "Search any team \u2014 Cloud9, Cloud9 GC and 158 more"
+  },
+  {
+   "frame": "f03_operator.png",
+   "s": 22.93,
+   "caption": "Operator Profiler \u2014 kills by angle & round time; possession read from freeze-time inventory"
+  },
+  {
+   "frame": "f04_antistrat.png",
+   "s": 15.63,
+   "caption": "Anti-Strat \u2014 top setups + playbook notes + ban priority: win % with vs without each agent"
+  },
+  {
+   "frame": "f05_selfscout.png",
+   "s": 15.63,
+   "caption": "Self-Scout \u2014 Cloud9 predictability index 38% \u00b7 75 repeated tells"
+  },
+  {
+   "frame": "f06_method.png",
+   "s": 13.55,
+   "caption": "400-unit grid \u2192 8-connected hotspots \u2192 round coverage, Wilson CI, median cast time"
+  },
+  {
+   "frame": "f07_data.png",
+   "s": 11.46,
+   "caption": "856 series \u00b7 2,081 maps \u00b7 1.34M casts \u00b7 40,623 valid rounds \u00b7 160 teams"
+  },
+  {
+   "frame": "f08_engineering.png",
+   "s": 12.5,
+   "caption": "14 unit tests \u00b7 Playwright QA: 0 console errors \u00b7 5.9 MB single file, offline"
+  },
+  {
+   "frame": "f09_close.png",
+   "s": 8.34,
+   "caption": "VANTAGE \u2014 every cast has a signature."
+  }
+ ]
+}

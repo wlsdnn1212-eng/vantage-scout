@@ -1,0 +1,135 @@
+# PyCharm Community 2025.3 headless inspection attempt — 2026-12-25T10:07:52Z
+# cmd: pycharm.sh inspect <repo copy> py_profile.xml inspect_out -format json
+[0.079s][warning][cds] Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "com.intellij.util.lang.PathClassLoader"). To use archived non-system classes, this property must not be set
+2026-12-25 19:07:57,332 [   3682]   WARN - c.i.o.u.r.overrides - Conflicting registry key definition for key ide.exceptions.show.interactive: it was defined by plugin com.intellij but redefined by plugin com.intellij. Consider adding overrides="true" for one of the plugins, see the documentation for com.intellij.openapi.util.registry.RegistryKeyBean.overrides for more details.
+Fontconfig error: Cannot load default config file: No such file: (null)
+2026-12-25 19:08:04,197 [  10547]   WARN - #c.i.s.SpellCheckerManager - Couldn't load dictionary vue.dic with loader 'class org.jetbrains.vuejs.spellchecker.VueSpellcheckingDictionaryProvider'
+2026-12-25 19:08:19,265 [  25615] SEVERE - #c.i.i.s.i.StartupManagerImpl - Cannot reserve 15982965 bytes of direct buffer memory (allocated: 531640985, limit: 536870912) [Plugin: PythonCore]
+com.intellij.diagnostic.PluginException: Cannot reserve 15982965 bytes of direct buffer memory (allocated: 531640985, limit: 536870912) [Plugin: PythonCore]
+	at com.intellij.ide.startup.impl.StartupManagerImplKt$launchActivity$1.invokeSuspend(StartupManagerImpl.kt:517)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:98)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:610)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runDefaultDispatcherTask(CoroutineScheduler.kt:1194)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:906)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:775)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:762)
+Caused by: java.lang.OutOfMemoryError: Cannot reserve 15982965 bytes of direct buffer memory (allocated: 531640985, limit: 536870912)
+	at java.base/java.nio.Bits.reserveMemory(Bits.java:178)
+	at java.base/java.nio.DirectByteBuffer.<init>(DirectByteBuffer.java:111)
+	at java.base/java.nio.ByteBuffer.allocateDirect(ByteBuffer.java:360)
+	at java.base/sun.nio.ch.Util.getTemporaryDirectBuffer(Util.java:227)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:94)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:72)
+	at java.base/sun.nio.ch.FileChannelImpl.write(FileChannelImpl.java:322)
+	at java.base/sun.nio.ch.ChannelOutputStream.writeFully(ChannelOutputStream.java:68)
+	at java.base/sun.nio.ch.ChannelOutputStream.write(ChannelOutputStream.java:105)
+	at com.intellij.util.io.SafeFileOutputStream.writeData(SafeFileOutputStream.java:159)
+	at com.intellij.util.io.SafeFileOutputStream.close(SafeFileOutputStream.java:127)
+	at java.base/sun.nio.cs.StreamEncoder.implClose(StreamEncoder.java:435)
+	at java.base/sun.nio.cs.StreamEncoder.lockedClose(StreamEncoder.java:237)
+	at java.base/sun.nio.cs.StreamEncoder.close(StreamEncoder.java:222)
+	at java.base/java.io.OutputStreamWriter.close(OutputStreamWriter.java:266)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:46)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.store(PypiPackageCache.kt:145)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.access$store(PypiPackageCache.kt:38)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache$refresh$2.invokeSuspend(PypiPackageCache.kt:138)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache$refresh$2.invoke(PypiPackageCache.kt)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache$refresh$2.invoke(PypiPackageCache.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:44)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:166)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.refresh(PypiPackageCache.kt:133)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.access$refresh(PypiPackageCache.kt:38)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache$reloadCache$3.invokeSuspend(PypiPackageCache.kt:89)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache$reloadCache$3.invoke(PypiPackageCache.kt)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache$reloadCache$3.invoke(PypiPackageCache.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:44)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:166)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.reloadCache$suspendImpl(PypiPackageCache.kt:87)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.reloadCache(PypiPackageCache.kt)
+	at com.jetbrains.python.packaging.pip.PypiPackageCache.reloadCache$default(PypiPackageCache.kt:76)
+	at com.jetbrains.python.packaging.management.PythonPackagesUpdater$execute$2.invokeSuspend(PythonPackagesUpdater.kt:27)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.SoftLimitedDispatcher$Worker.run(SoftLimitedDispatcher.kt:130)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:610)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:1188)
+	... 2 more
+2026-12-25 19:08:19,274 [  25624] SEVERE - #c.i.i.s.i.StartupManagerImpl - PyCharm 2025.3  Build #PY-253.28294.336
+2026-12-25 19:08:19,275 [  25625] SEVERE - #c.i.i.s.i.StartupManagerImpl - JDK: 21.0.8; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o.
+2026-12-25 19:08:19,275 [  25625] SEVERE - #c.i.i.s.i.StartupManagerImpl - OS: Linux
+2026-12-25 19:08:19,275 [  25625] SEVERE - #c.i.i.s.i.StartupManagerImpl - Plugin to blame: Python Community Edition version: 253.28294.336
+2026-12-25 19:08:19,275 [  25625] SEVERE - #c.i.i.s.i.StartupManagerImpl - Last Action: 
+2026-12-25 19:08:26,218 [  32568]   WARN - #c.j.p.s.s.PySkeletonRefresher - Some skeletons failed to generate: Crypto.Cipher._ARC4, Crypto.Cipher._Salsa20, Crypto.Cipher._chacha20, Crypto.Cipher._pkcs1_decode, Crypto.Cipher._raw_aes, Crypto.Cipher._raw_aesni, Crypto.Cipher._raw_arc2, Crypto.Cipher._raw_blowfish, Crypto.Cipher._raw_cast, Crypto.Cipher._raw_cbc, Crypto.Cipher._raw_cfb, Crypto.Cipher._raw_ctr, Crypto.Cipher._raw_des, Crypto.Cipher._raw_des3, Crypto.Cipher._raw_ecb, Crypto.Cipher._raw_eksblowfish, Crypto.Cipher._raw_ocb, Crypto.Cipher._raw_ofb, Crypto.Hash._BLAKE2b, Crypto.Hash._BLAKE2s, Crypto.Hash._MD2, Crypto.Hash._MD4, Crypto.Hash._MD5, Crypto.Hash._RIPEMD160, Crypto.Hash._SHA1, Crypto.Hash._SHA224, Crypto.Hash._SHA224_shani, Crypto.Hash._SHA256, Crypto.Hash._SHA256_shani, Crypto.Hash._SHA384, Crypto.Hash._SHA512, Crypto.Hash._ghash_clmul, Crypto.Hash._ghash_portable, Crypto.Hash._k12, Crypto.Hash._keccak, Crypto.Hash._poly1305, Crypto.Math._nat, Crypto.Math._nat_bmi2_adx, Crypto.Protocol._scrypt, Crypto.PublicKey._curve25519, Crypto.PublicKey._ec_nat, Crypto.PublicKey._ec_nat_bmi2_adx, Crypto.PublicKey._ed25519, Crypto.PublicKey._mldsa, Crypto.PublicKey._mlkem, Crypto.Util._cpuid_c, Crypto.Util._strxor, PIL._imagingtk, _tkinter, cv2.cv2, greenlet.tests._test_extension, greenlet.tests._test_extension_cpp, matplotlib.backends._tkagg, onnxruntime.capi.libonnxruntime_providers_shared, pypdfium2_raw.libpdfium, vosk.libvosk
+2026-12-25 19:08:28,301 [  34651]   WARN - #c.j.p.s.s.PySkeletonRefresher - Some skeletons failed to generate: Crypto.Cipher._ARC4, Crypto.Cipher._Salsa20, Crypto.Cipher._chacha20, Crypto.Cipher._pkcs1_decode, Crypto.Cipher._raw_aes, Crypto.Cipher._raw_aesni, Crypto.Cipher._raw_arc2, Crypto.Cipher._raw_blowfish, Crypto.Cipher._raw_cast, Crypto.Cipher._raw_cbc, Crypto.Cipher._raw_cfb, Crypto.Cipher._raw_ctr, Crypto.Cipher._raw_des, Crypto.Cipher._raw_des3, Crypto.Cipher._raw_ecb, Crypto.Cipher._raw_eksblowfish, Crypto.Cipher._raw_ocb, Crypto.Cipher._raw_ofb, Crypto.Hash._BLAKE2b, Crypto.Hash._BLAKE2s, Crypto.Hash._MD2, Crypto.Hash._MD4, Crypto.Hash._MD5, Crypto.Hash._RIPEMD160, Crypto.Hash._SHA1, Crypto.Hash._SHA224, Crypto.Hash._SHA224_shani, Crypto.Hash._SHA256, Crypto.Hash._SHA256_shani, Crypto.Hash._SHA384, Crypto.Hash._SHA512, Crypto.Hash._ghash_clmul, Crypto.Hash._ghash_portable, Crypto.Hash._k12, Crypto.Hash._keccak, Crypto.Hash._poly1305, Crypto.Math._nat, Crypto.Math._nat_bmi2_adx, Crypto.Protocol._scrypt, Crypto.PublicKey._curve25519, Crypto.PublicKey._ec_nat, Crypto.PublicKey._ec_nat_bmi2_adx, Crypto.PublicKey._ed25519, Crypto.PublicKey._mldsa, Crypto.PublicKey._mlkem, Crypto.Util._cpuid_c, Crypto.Util._strxor, PIL._imagingtk, _tkinter, cv2.cv2, greenlet.tests._test_extension, greenlet.tests._test_extension_cpp, matplotlib.backends._tkagg, onnxruntime.capi.libonnxruntime_providers_shared, pypdfium2_raw.libpdfium, vosk.libvosk
+2026-12-25 19:08:36,600 [  42950]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[PuppetRubyPluginsIndex: #1985] failed
+2026-12-25 19:08:37,532 [  43882]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[sih.js.test.names: #60] failed
+2026-12-25 19:08:38,046 [  44396]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[sih.js.test.names: #61] failed
+2026-12-25 19:08:38,926 [  45276]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[sih.js.test.names: #62] failed
+2026-12-25 19:08:38,941 [  45291]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[sih.Trigram.Index: #63] failed
+2026-12-25 19:08:38,958 [  45308]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[sih.IdIndex: #63] failed
+2026-12-25 19:08:38,967 [  45317]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: Processing of UpdateData[sih.js.string.literal.words.index: #63] failed
+2026-12-25 19:08:38,974 [  45324] SEVERE - #c.i.u.i.FileBasedIndexImpl - Error while indexing /workspace/work/contests/2026-12-25/global-poc/_tools/pycharm-2025.3/plugins/javascript-plugin/jsLanguageServicesImpl/flow/react.js
+To reindex this file IDE has to be restarted
+java.lang.AssertionError: failed to find DbSrc root
+	at com.intellij.database.dataSource.DbSourceSetContributor.getRoot(DbSourceSetContributor.java:18)
+	at com.intellij.database.dataSource.DbSourceSetContributor.getAdditionalProjectLibraries(DbSourceSetContributor.java:24)
+	at com.intellij.workspaceModel.core.fileIndex.impl.NonIncrementalContributors.computeFileSets(NonIncrementalContributors.kt:143)
+	at com.intellij.workspaceModel.core.fileIndex.impl.NonIncrementalContributors.updateIfNeeded(NonIncrementalContributors.kt:47)
+	at com.intellij.workspaceModel.core.fileIndex.impl.WorkspaceFileIndexDataImpl.ensureIsUpToDate(WorkspaceFileIndexDataImpl.kt:237)
+	at com.intellij.workspaceModel.core.fileIndex.impl.WorkspaceFileIndexDataImpl.getFileInfo(WorkspaceFileIndexDataImpl.kt:176)
+	at com.intellij.workspaceModel.core.fileIndex.impl.WorkspaceFileIndexImpl.getFileInfo(WorkspaceFileIndexImpl.kt:357)
+	at com.intellij.workspaceModel.core.fileIndex.impl.WorkspaceFileIndexImpl.findFileSet(WorkspaceFileIndexImpl.kt:251)
+	at com.intellij.workspaceModel.core.fileIndex.impl.WorkspaceFileIndexImpl.isInContent(WorkspaceFileIndexImpl.kt:93)
+	at com.intellij.openapi.roots.impl.ProjectFileIndexImpl.isInContent(ProjectFileIndexImpl.java:236)
+	at com.intellij.psi.impl.cache.impl.todo.TodoIndexers.needsTodoIndex(TodoIndexers.java:46)
+	at com.intellij.psi.impl.cache.impl.todo.TodoIndex$3.slowPathIfFileTypeHintUnsure(TodoIndex.java:126)
+	at com.intellij.util.indexing.RequiredIndexesEvaluator$applyFileTypeHints$1.test(RequiredIndexesEvaluator.kt:206)
+	at com.intellij.util.indexing.RequiredIndexesEvaluator$applyFileTypeHints$1.test(RequiredIndexesEvaluator.kt:205)
+	at com.intellij.util.indexing.RequiredIndexesEvaluator$HintAwareIndexList.getRequiredIndexes(RequiredIndexesEvaluator.kt:79)
+	at com.intellij.util.indexing.RequiredIndexesEvaluator.getRequiredIndexesForRegularFiles(RequiredIndexesEvaluator.kt:228)
+	at com.intellij.util.indexing.RequiredIndexesEvaluator.getRequiredIndexes(RequiredIndexesEvaluator.kt:216)
+	at com.intellij.util.indexing.RegisteredIndexes.getRequiredIndexes(RegisteredIndexes.java:216)
+	at com.intellij.util.indexing.FileBasedIndexImpl.getRequiredIndexes(FileBasedIndexImpl.java:1588)
+	at com.intellij.util.indexing.FileBasedIndexImpl.lambda$doIndexFileContent$21(FileBasedIndexImpl.java:1502)
+	at com.intellij.openapi.fileTypes.impl.FileTypeManagerImpl.lambda$freezeFileTypeTemporarilyWithProvidedValueIn$15(FileTypeManagerImpl.java:775)
+	at com.intellij.openapi.fileTypes.impl.FileTypeManagerImpl.cacheFileTypesInside(FileTypeManagerImpl.java:846)
+	at com.intellij.openapi.fileTypes.impl.FileTypeManagerImpl.freezeFileTypeTemporarilyWithProvidedValueIn(FileTypeManagerImpl.java:771)
+	at com.intellij.util.indexing.FileBasedIndexImpl.doIndexFileContent(FileBasedIndexImpl.java:1497)
+	at com.intellij.util.indexing.FileBasedIndexImpl.indexFileContent(FileBasedIndexImpl.java:1472)
+	at com.intellij.util.indexing.contentQueue.IndexUpdateRunner$Indexer.getApplierForFileIndexUpdate$lambda$0(IndexUpdateRunner.kt:391)
+	at com.intellij.openapi.application.rw.InternalReadAction.insideReadAction(InternalReadAction.kt:111)
+	at com.intellij.openapi.application.rw.InternalReadAction.tryReadCancellable$lambda$0(InternalReadAction.kt:101)
+	at com.intellij.openapi.application.rw.CancellableReadActionKt.cancellableReadActionInternal$lambda$0$0$0(cancellableReadAction.kt:32)
+	at com.intellij.platform.locking.impl.NestedLocksThreadingSupport.tryRunReadAction(NestedLocksThreadingSupport.kt:902)
+	at com.intellij.openapi.application.impl.ApplicationImpl.tryRunReadAction(ApplicationImpl.java:1237)
+	at com.intellij.openapi.application.rw.CancellableReadActionKt.cancellableReadActionInternal$lambda$0$0(cancellableReadAction.kt:30)
+	at com.intellij.openapi.progress.util.ProgressIndicatorUtilService.runActionAndCancelBeforeWrite(ProgressIndicatorUtilService.java:73)
+	at com.intellij.openapi.progress.util.ProgressIndicatorUtils.runActionAndCancelBeforeWrite(ProgressIndicatorUtils.java:152)
+	at com.intellij.openapi.application.rw.CancellableReadActionKt.cancellableReadActionInternal$lambda$0(cancellableReadAction.kt:28)
+	at com.intellij.concurrency.ThreadContext.installThreadContext(threadContext.kt:305)
+	at com.intellij.concurrency.ThreadContext.installThreadContext$default(threadContext.kt:303)
+	at com.intellij.openapi.application.rw.CancellableReadActionKt.cancellableReadActionInternal(cancellableReadAction.kt:24)
+	at com.intellij.openapi.application.rw.InternalReadAction.tryReadCancellable(InternalReadAction.kt:100)
+	at com.intellij.openapi.application.rw.InternalReadAction.tryReadAction(InternalReadAction.kt:86)
+	at com.intellij.openapi.application.rw.InternalReadAction.readLoop(InternalReadAction.kt:73)
+	at com.intellij.openapi.application.rw.InternalReadAction.access$readLoop(InternalReadAction.kt:15)
+	at com.intellij.openapi.application.rw.InternalReadAction$readLoop$1.invokeSuspend(InternalReadAction.kt)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.SoftLimitedDispatcher$Worker.run(SoftLimitedDispatcher.kt:130)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:610)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:1188)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:775)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:762)
+2026-12-25 19:08:38,976 [  45326] SEVERE - #c.i.u.i.FileBasedIndexImpl - PyCharm 2025.3  Build #PY-253.28294.336
+2026-12-25 19:08:38,976 [  45326] SEVERE - #c.i.u.i.FileBasedIndexImpl - JDK: 21.0.8; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o.
+2026-12-25 19:08:38,976 [  45326] SEVERE - #c.i.u.i.FileBasedIndexImpl - OS: Linux
+2026-12-25 19:08:38,976 [  45326]   WARN - #c.i.u.i.FileBasedIndexImpl - Suppressed a frequent exception logged for the 2nd time: failed to find DbSrc root
+2026-12-25 19:08:38,976 [  45326] SEVERE - #c.i.u.i.FileBasedIndexImpl - Plugin to blame: Database Tools and SQL version: 253.28294.336
+2026-12-25 19:08:38,976 [  45326] SEVERE - #c.i.u.i.FileBasedIndexImpl - Last Action: 
+2026-12-25 19:08:38,976 [  45326]   WARN - #c.i.u.i.c.IndexUpdateRunner - Suppressed a frequent exception logged for the 2nd time: VFS is disconnected, all it's files are invalid now

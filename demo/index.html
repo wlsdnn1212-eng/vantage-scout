@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTAGE — Cloud9 VALORANT Tactical Scouting</title>
+<meta name="description" content="VANTAGE — pre-match tactical intelligence for Cloud9 VALORANT: utility placement heatmaps, operator tendency profiler and anti-strat playbook built on official GRID esports data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M4 8h8l8 18 8-18h8L22 36h-4L4 8z" fill="url(#lg)"/>
+      <path d="M12.5 4h15v2.5h-15zM19 0h2v6h-2z" fill="#e9eef7" opacity=".85"/>
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#31e6d6"/><stop offset="1" stop-color="#5b8cff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="brandtxt">
+      <div class="brandname">VANTAGE</div>
+      <div class="brandsub">Cloud9 VALORANT · pre-match tactical intelligence</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button class="tab on" data-tab="utility">Utility Map</button>
+    <button class="tab" data-tab="operator">Operator Profiler</button>
+    <button class="tab" data-tab="antistrat">Anti-Strat</button>
+    <button class="tab" data-tab="selfscout">Self-Scout</button>
+    <button class="tab" data-tab="method">Method</button>
+  </nav>
+  <div class="topmeta" id="datasetChip"></div>
+</header>
+
+<section class="filterbar" id="filterbar">
+  <div class="fld" id="fldTeam">
+    <label for="teamBtn">Team under the scope</label>
+    <button class="selbtn" id="teamBtn" aria-haspopup="listbox"><span id="teamBtnTxt">—</span><svg viewBox="0 0 10 6" class="chev"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div class="pop" id="teamPop" hidden>
+      <input id="teamSearch" type="search" placeholder="Search team — try Cloud9" autocomplete="off">
+      <div class="poplist" id="teamList" role="listbox"></div>
+    </div>
+  </div>
+  <div class="fld" id="fldMap">
+    <label for="mapBtn">Map</label>
+    <button class="selbtn" id="mapBtn" aria-haspopup="listbox"><span id="mapBtnTxt">—</span><svg viewBox="0 0 10 6" class="chev"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div class="pop" id="mapPop" hidden><div class="poplist" id="mapList" role="listbox"></div></div>
+  </div>
+  <div class="fld">
+    <label>Side</label>
+    <div class="seg" id="sideSeg" role="group" aria-label="Side">
+      <button data-side="a">Attack</button>
+      <button data-side="d" class="on">Defense</button>
+    </div>
+  </div>
+  <div class="fld grow">
+    <label>Scope</label>
+    <div class="scope" id="scopeText">—</div>
+  </div>
+</section>
+
+<main>
+  <!-- ══════════════════════════════ UTILITY MAP ══════════════════════════════ -->
+  <section class="tabpane on" id="tab-utility">
+    <aside class="panel rail raill">
+      <div class="panelhead">
+        <span>Utility library</span>
+        <span class="count" id="utilCount"></span>
+      </div>
+      <input id="utilSearch" class="search" type="search" placeholder="Search ability or agent…" autocomplete="off">
+      <div class="catchips" id="catChips"></div>
+      <div class="utillist" id="utilList"></div>
+    </aside>
+
+    <div class="stagecol">
+      <div class="panel mapcard">
+        <div class="maphead">
+          <div class="mapchips" id="mapChips"></div>
+          <div class="layers" id="layerToggles">
+            <button class="layer on" data-layer="heat">Heat</button>
+            <button class="layer on" data-layer="aim">Aim</button>
+            <button class="layer on" data-layer="labels">Callouts</button>
+            <button class="layer on" data-layer="spots">Spots</button>
+          </div>
+        </div>
+        <div class="canvasbox" id="canvasBox">
+          <canvas id="mapCanvas" width="900" height="900" aria-label="Utility placement heatmap on the selected map"></canvas>
+          <div class="mapnote" id="mapNote"></div>
+          <div class="legend">
+            <span class="lglabel">cast density</span>
+            <span class="lgbar"></span>
+            <span class="lglabel">low → high</span>
+          </div>
+        </div>
+        <div class="phasewrap">
+          <div class="phasehead"><span>When in the round</span><span class="muted" id="phasePeak"></span></div>
+          <div class="phasebars" id="phaseBars"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel rail railr" id="reportCard">
+      <div id="report"></div>
+    </aside>
+  </section>
+
+  <!-- ══════════════════════════════ OPERATOR PROFILER ══════════════════════════════ -->
+  <section class="tabpane" id="tab-operator">
+    <div class="kpis" id="opKpis"></div>
+    <div class="opgrid">
+      <aside class="panel rail">
+        <div class="panelhead"><span>Kill timing</span><span class="count" id="opPhaseCount"></span></div>
+        <div class="phasebars tall" id="opPhaseBars"></div>
+        <div class="panelhead sub"><span>Holder split — rounds held</span></div>
+        <div id="opHolders" class="minilist"></div>
+        <div class="panelhead sub"><span>Agent on the Operator</span></div>
+        <div id="opAgents" class="minilist"></div>
+      </aside>
+      <div class="stagecol">
+        <div class="panel mapcard">
+          <div class="maphead">
+            <div class="mapchips" id="opMapChips"></div>
+            <div class="muted small">Operator kill positions · 400-unit grid</div>
+          </div>
+          <div class="canvasbox">
+            <canvas id="opCanvas" width="900" height="900" aria-label="Operator kill position heatmap"></canvas>
+            <div class="mapnote" id="opMapNote"></div>
+          </div>
+          <div class="phasewrap">
+            <div class="phasehead"><span>Top Operator kill angles</span><span class="muted" id="opSpotCount"></span></div>
+            <div class="hotcards" id="opSpots"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel rail" id="opReport"></aside>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ ANTI-STRAT ══════════════════════════════ -->
+  <section class="tabpane" id="tab-antistrat">
+    <div class="asgrid">
+      <div class="asmain">
+        <div class="panel">
+          <div class="panelhead"><span>Their default setups</span><span class="count" id="asCtx"></span></div>
+          <div id="asCards" class="ascards"></div>
+          <div class="note">Spots, shares, rounds, timing and win context are computed from GRID match data. <b>Playbook notes</b> are curated coaching priors — use them as a checklist, not as a claim from the data.</div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><span>Round-context pressure test</span><span class="count">descriptive, not causal</span></div>
+          <div id="asPressure" class="pressure"></div>
+        </div>
+      </div>
+      <aside class="asaside">
+        <div class="panel">
+          <div class="panelhead"><span>Ban priority — win rate with vs without</span><span class="count" id="asBanCtx"></span></div>
+          <div id="asBan"></div>
+          <div class="note">Round win-rate split by whether the agent is in the five-player composition (same team, map pool and side). Small samples widen uncertainty — read the n column.</div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><span>Operator threat</span></div>
+          <div id="asOp"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SELF-SCOUT ══════════════════════════════ -->
+  <section class="tabpane" id="tab-selfscout">
+    <div class="sshead">
+      <div class="seg" id="ssSeg" role="group" aria-label="Cloud9 roster">
+        <button data-ss="Cloud9">Cloud9</button>
+        <button data-ss="Cloud9 GC">Cloud9 GC</button>
+      </div>
+      <div class="muted small" id="ssCtx"></div>
+    </div>
+    <div class="kpis" id="ssKpis"></div>
+    <div class="ssgrid">
+      <div class="panel">
+        <div class="panelhead"><span>Most predictable tells</span><span class="count" id="ssTellCount"></span></div>
+        <div id="ssTells" class="tells"></div>
+      </div>
+      <aside class="panel" id="ssSide"></aside>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ METHOD ══════════════════════════════ -->
+  <section class="tabpane" id="tab-method">
+    <div class="methodgrid">
+      <article class="panel method">
+        <h2>Method</h2>
+        <p><b>VANTAGE</b> turns the official GRID VALORANT event feeds and the ability-position supplement into coach-readable spatial evidence for pre-match preparation — no VOD scrubbing, no spreadsheet.</p>
+        <h3>Pipeline</h3>
+        <div class="pipe" id="pipeSteps"></div>
+        <h3>What is computed</h3>
+        <ul>
+          <li><b>Utility heat</b>: every in-grid ability cast (position + aim from the GRID supplement) is placed on a 400-unit grid per <i>team × map × side × agent × ability</i>. Cells are clustered 8-connected into hotspots; for each hotspot we report casts, distinct rounds, median cast time and the mean aim vector. Casts are attributed to a round by its start (freeze-time) timestamp, so buy-phase placements count as 0s rather than leaking into the previous round.</li>
+          <li><b>Evidence</b>: sample size = casts, distinct rounds, series; round coverage = rounds with at least one cast ÷ rounds played on that map &amp; side; 95% Wilson interval for the top-spot share; round win-rate when the utility is cast vs the team's baseline on that map &amp; side.</li>
+          <li><b>Operator profiler</b>: kills with the Operator (weapon attribution from GRID kill events), possession at round start (Operator in a player's inventory at the <code>round-ended-freezetime</code> full state), holder &amp; agent split, round-time buckets, and kill-position heat.</li>
+          <li><b>Ban priority</b>: round win-rate with vs without each agent in the composition, for the same team and side.</li>
+        </ul>
+        <h3>Honest limits</h3>
+        <ul>
+          <li><b>Cast positions are not landing positions.</b> GRID does not record where an ability lands; every heat cell is the <i>caster's</i> interpolated position at the moment of the cast (aim is shown separately). Landing inference is out of scope on purpose.</li>
+          <li><b>Quality</b>: 99.7% of casts are <code>ok</code> in the supplement (both movement frames within 500 ms); 0.3% (<code>gap_exceeded</code> / <code>missing_after</code>) fall back to the nearest frame. 2025 VCT Americas series are 1 Hz and therefore less precise.</li>
+          <li><b>Session validity</b>: only GRID sessions flagged <code>valid</code> are counted (<span id="mValid"></span>). Matches without a GRID feed are absent.</li>
+          <li><b>Small samples</b> are shown with their n — a 100% spot out of 3 casts is labelled as such, not as a tendency.</li>
+          <li><b>Round win-rate context</b> is descriptive. It is not a causal estimate of the utility's value.</li>
+        </ul>
+        <h3>Data &amp; licence</h3>
+        <p>The GRID data is licensed to hackathon participants only and is <b>not redistributed</b> in this repository. VANTAGE ships only aggregated, derived numbers (this page) and reads raw feeds from a local clone via <code>STL_DATA_DIR</code>. Map layouts, callout coordinates and agent icons come from the public <a href="https://valorant-api.com" target="_blank" rel="noopener">valorant-api.com</a> catalogue. VALORANT is a trademark of Riot Games; this project is not endorsed by Riot Games.</p>
+        <h3>Try it locally</h3>
+        <pre class="code">git clone https://github.com/wlsdnn1212-eng/vantage-scout &amp;&amp; cd vantage-scout
+python3 -m pip install zstandard
+git clone https://github.com/cloud9esports/stl-hackathon-2026-grid-starter ../stl-hackathon-2026-grid-starter
+export STL_DATA_DIR=../stl-hackathon-2026-grid-starter
+python3 -m vantage.extract --workers 4   # 857 feeds + 856 supplements → cache/derived
+python3 -m vantage.extract_op            # Operator possession pass
+python3 -m vantage.aggregate             # → demo/data.json (13.5 MB)
+python3 demo/build_single.py --links demo/links.json   # → single.html
+python3 -m unittest discover -s tests    # 14 tests</pre>
+      </article>
+      <aside class="panel methodside">
+        <h3>Dataset at a glance</h3>
+        <div id="methodStats" class="mstats"></div>
+        <h3>Deliverables</h3>
+        <div id="methodLinks" class="mlinks"></div>
+        <h3>Category</h3>
+        <p class="muted small">Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 — <b>Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement &amp; Operator Profiler</b>. Built with JetBrains tooling; see the repository <code>README.md</code> for the tooling breakdown.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>VANTAGE · tactical scouting for Cloud9 VALORANT · Sky's The Limit Hackathon 2026 (Category 1)</span>
+  <span class="muted">Derived from official GRID esports data · not affiliated with or endorsed by Riot Games or Cloud9</span>
+</footer>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

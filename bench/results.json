@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-25",
+ "machine": {
+  "cpu": "AMD EPYC 9R45 (4 vCPU slice)",
+  "ram": "4 GB",
+  "python": "3.12.16",
+  "os": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41"
+ },
+ "payload": {
+  "data_json_mb": 13.47,
+  "gzip9_mb": 3.87,
+  "b64_of_gzip_mb": 5.15,
+  "groups": 53498,
+  "cells": 809385,
+  "hotspots": 130123,
+  "casts": 1336402,
+  "serialized_bytes_per_cast": 10.08,
+  "gzip_compress_s": 1.62,
+  "gzip_decompress_parse_s": 0.42
+ },
+ "pipeline_measured": {
+  "extract_857_series_wall_s": 220.8,
+  "extract_workers": 4,
+  "extract_series_per_s": 3.88,
+  "extract_compressed_input_gb": 1.02,
+  "op_possession_pass_wall_s": 76.7,
+  "aggregate_wall_s": 30.3,
+  "note": "measured 2026-12-25 on the full 857-series VALORANT corpus (4 vCPU slice)"
+ },
+ "query": {
+  "heat_lookup_200k_ms": 45.8,
+  "heat_lookups_per_s": 4369176
+ },
+ "compute": {
+  "cluster_groups_per_s": 56290.6,
+  "cluster_cells_per_s": 825586,
+  "clusters_total_in_sample": 15973,
+  "wilson_200k_ms": 80.0,
+  "wilson_per_s": 2500748
+ },
+ "browser": {
+  "load_to_ready_ms": 922.4,
+  "html_bytes": 5930599,
+  "tab_switch_ms": {
+   "operator": 151.1,
+   "antistrat": 89.5,
+   "selfscout": 79.1,
+   "utility": 129.0
+  },
+  "rerender_ms": 8.4
+ }
+}
