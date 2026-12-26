@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Third-party notices:
-- GRID esports data (used during the hackathon, NOT included in this repository) is
-  (c) GRID eSports GmbH and Riot Games, Inc. See the hackathon data LICENSE.
-- Map silhouettes, callout coordinates, agent icons and ability text: valorant-api.com,
-  VALORANT (c) Riot Games, Inc. Not endorsed by Riot Games.
-- Fonts: Inter and JetBrains Mono, SIL Open Font License 1.1.
-- Font subsets in demo/fonts/ were produced with fontTools; see the OFL notices
-  of the original projects.

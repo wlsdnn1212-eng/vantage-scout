@@ -1,5 +1,7 @@
 # VANTAGE — pre-match tactical intelligence for Cloud9 VALORANT
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 — Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler**
 
 > Every cast has a signature.
@@ -119,4 +121,4 @@ evidence/jetbrains/      PyCharm Community inspection run log
 * **Map silhouettes, callout coordinates, agent icons and ability text** come from the public [valorant-api.com](https://valorant-api.com)
   catalogue. VALORANT is a trademark of Riot Games, Inc.; this project is not endorsed by Riot Games or Cloud9.
 * Fonts: **Inter** (SIL OFL) and **JetBrains Mono** (SIL OFL).
-* Code: MIT — see [LICENSE](LICENSE).
+* Code: MIT — see [LICENSE](LICENSE). Third-party components and data notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
